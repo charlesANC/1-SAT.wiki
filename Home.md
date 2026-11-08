@@ -294,14 +294,14 @@ O resultado codifica $a\land\neg b\land c\land d$, sem precisar construir ou per
 Se $F$ e $G$ **já são satisfatíveis**, só precisamos detectar conflitos *entre* as fórmulas:
 
 $$\mathrm{SAT}(F\land G)\iff
-\Big[(P_F^+\mathbin{\&}P_G^-)\mathbin{|}(P_F^-\mathbin{\&}P_G^+)\Big]=0.$$
+\Big[(P_F^+\mathbin{\land}P_G^-)\mathbin{|}(P_F^-\mathbin{\land}P_G^+)\Big]=0.$$
 
 **Exemplo:** $F=a\land\neg b$ e $G=\neg a\land c$.
 
 | Teste de conflito | Valor |
 |---|:---:|
-| $P_F^+\ \&\ P_G^-$ | `0001` |
-| $P_F^-\ \&\ P_G^+$ | `0000` |
+| $P_F^+\ \land\ P_G^-$ | `0001` |
+| $P_F^-\ \land\ P_G^+$ | `0000` |
 | **OR dos conflitos** | **`0001`** |
 
 **Conclusão:** $F\land G$ é insatisfatível porque $a$ e $\neg a$ aparecem juntos. Se a satisfatibilidade individual não for conhecida, também é necessário testar conflitos internos de $F$ e $G$.
