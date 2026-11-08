@@ -262,7 +262,7 @@ Uma conjunção é satisfatível **se, e somente se**, nenhum átomo está nos d
 
 $$\mathrm{SAT}(F)\iff (P_F^+\mathbin{\land}P_F^-)=0.$$
 
-| Exemplo | $P^+$ | $P^-$ | $P^+\ \&\ P^-$ | Resultado |
+| Exemplo | $P^+$ | $P^-$ | $P^+\mathbin{\land}P^-$ | Resultado |
 |---|:---:|:---:|:---:|---|
 | $a\land\neg b\land d$ | `1001` | `0010` | `0000` | Satisfatível |
 | $a\land\neg a\land c$ | `0101` | `0001` | `0001` | Insatisfatível |
