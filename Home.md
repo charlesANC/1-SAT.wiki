@@ -293,7 +293,7 @@ O resultado codifica $a\land\neg b\land c\land d$, sem precisar construir ou per
 
 Se $F$ e $G$ **já são satisfatíveis**, só precisamos detectar conflitos *entre* as fórmulas:
 
-$$\operatorname{SAT}(F\land G)\iff
+$$\mathrm{SAT}(F\land G)\iff
 \Big[(P_F^+\mathbin{\&}P_G^-)\mathbin{|}(P_F^-\mathbin{\&}P_G^+)\Big]=0.$$
 
 **Exemplo:** $F=a\land\neg b$ e $G=\neg a\land c$.
