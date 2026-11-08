@@ -260,7 +260,7 @@ Um bit 1 em $P^+$ indica ocorrência positiva; um bit 1 em $P^-$ indica ocorrên
 
 Uma conjunção é satisfatível **se, e somente se**, nenhum átomo está nos dois bitmaps:
 
-$$\operatorname{SAT}(F)\iff (P_F^+\mathbin{\&}P_F^-)=0.$$
+$$\mathrm{SAT}(F)\iff (P_F^+\mathbin{\land}P_F^-)=0.$$
 
 | Exemplo | $P^+$ | $P^-$ | $P^+\ \&\ P^-$ | Resultado |
 |---|:---:|:---:|:---:|---|
