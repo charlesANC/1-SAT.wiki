@@ -13,7 +13,7 @@ Charles A. N. Costa · UnB
 
 **Base formal:** Costa, Souza e Ralha, *An Algebraic Structuring of Epistemic States for BDI Agents in Uncertain Environments*, AAMAS 2026.
 
-**Proposta computacional:** representação de conjunções de literais por dois bitmaps (Costa e Ralha, *Bitwise representation of possible worlds semantics*, manuscrito WPOS 2026).
+**Proposta computacional:** representação de conjunções de literais por dois bitmaps (Costa e Ralha, *Bitwise representation of possible worlds semantics*).
 
 ---
 
