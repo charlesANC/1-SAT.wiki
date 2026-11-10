@@ -22,33 +22,49 @@ Charles A. N. Costa · UnB
 Um agente BDI segue um ciclo de percepção, revisão de crenças, deliberação e ação:
 
 ```mermaid
-flowchart LR
-    ENV["Ambiente"]
 
-    subgraph AG["Agente BDI"]
-        P["Percepções"]
-        BRF["Função de revisão
-de crenças"]
-        B["Crenças
-(Beliefs)"]
-        O["Geração de opções"]
-        D["Desejos
-(Desires)"]
-        F["Filtragem / deliberação"]
-        I["Intenções
-(Intentions)"]
-        PS["Seleção de plano"]
-        EX["Execução de ação"]
+flowchart LR
+    AMB["Ambiente"]
+
+    subgraph BDI["Agente BDI"]
+        direction LR
+
+        REV["Revisão de Crenças"]
+        BC[("Base de Crenças")]
+        OBJ[("Objetivos")]
+        GO["Gerador de Opções"]
+        DES[("Desejos")]
+        FIL["Filtro de Intenções"]
+        INT[("Intenções")]
+        BP[("Biblioteca de Planos")]
+        SEL["Seleção de Planos"]
+        EX["Execução de Ações"]
+
+        REV -->|atualização| BC
+        BC -->|crenças atuais| GO
+        OBJ --> GO
+        GO --> DES
+        DES --> FIL
+        BC -->|contexto| FIL
+        FIL <-->|compromissos| INT
+
+        INT --> SEL
+        BP --> SEL
+        BC -.->|pré-condições| SEL
+        SEL --> EX
+
+        BC -.->|crenças anteriores| REV
     end
 
-    ENV -->|estímulos / mudanças| P
-    P --> BRF --> B
-    B --> O --> D
-    B --> F
-    D --> F --> I
-    I --> PS --> EX
-    EX -->|ações| ENV
-    B -. contexto .-> PS
+    AMB -->|percepções| REV
+    EX -->|ações| AMB
+
+    style REV fill:#dbeafe,stroke:#2563eb,stroke-width:2px
+    style BC fill:#dbeafe,stroke:#2563eb
+    style AMB fill:#f1f5f9,stroke:#64748b
+    style FIL fill:#fef3c7,stroke:#d97706
+    style SEL fill:#dcfce7,stroke:#16a34a
+
 ```
 
 **Crenças** descrevem o que o agente considera verdadeiro; **desejos** são estados que ele gostaria de alcançar; **intenções** são objetivos aos quais ele se comprometeu após deliberar.
