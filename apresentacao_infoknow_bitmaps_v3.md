@@ -19,24 +19,41 @@ Charles A. N. Costa · UnB
 
 # 2. O paradigma BDI
 
-Um agente BDI segue o modelo de raciocínio prático de Bratman:
+Um agente BDI segue um ciclo de percepção, revisão de crenças, deliberação e ação:
 
 ```mermaid
 flowchart LR
-    B["Crenças (Beliefs)\nO que o agente considera verdadeiro"]
-    D["Desejos (Desires)\nEstados que gostaria de alcançar"]
-    S{"Seleção\nde objetivos e planos"}
-    I["Intenções (Intentions)\nCompromissos assumidos"]
-    A["Execução de ações"]
-    B --> S
-    D --> S
-    S --> I --> A
-    A -. "Percepções" .-> B
+    ENV["Ambiente"]
+
+    subgraph AG["Agente BDI"]
+        P["Percepções"]
+        BRF["Função de revisão
+de crenças"]
+        B["Crenças
+(Beliefs)"]
+        O["Geração de opções"]
+        D["Desejos
+(Desires)"]
+        F["Filtragem / deliberação"]
+        I["Intenções
+(Intentions)"]
+        PS["Seleção de plano"]
+        EX["Execução de ação"]
+    end
+
+    ENV -->|estímulos / mudanças| P
+    P --> BRF --> B
+    B --> O --> D
+    B --> F
+    D --> F --> I
+    I --> PS --> EX
+    EX -->|ações| ENV
+    B -. contexto .-> PS
 ```
 
-**Crenças** descrevem o agente e o ambiente; **desejos** são objetivos potencialmente conflitantes; **intenções** são objetivos que o agente decidiu perseguir.
+**Crenças** descrevem o que o agente considera verdadeiro; **desejos** são estados que ele gostaria de alcançar; **intenções** são objetivos aos quais ele se comprometeu após deliberar.
 
----
+*Diagrama adaptado da figura “A Schematic Model of a BDI agent”, em Hexmoor, Venkata e Hayes, “Modelling social norms in multiagent systems”,* Journal of Experimental & Theoretical Artificial Intelligence *18(1), 2006. DOI: 10.1080/09528130500466783.*
 
 # 3. Programando agentes: AgentSpeak e Jason
 
