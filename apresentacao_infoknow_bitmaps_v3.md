@@ -67,7 +67,7 @@ flowchart LR
 
 ```
 
-**Crenças** descrevem o que o agente considera verdadeiro; **desejos** são estados que ele gostaria de alcançar; **intenções** são objetivos aos quais ele se comprometeu após deliberar.
+**Crenças** descrevem o que o agente acredita saber sobre o mundo; **desejos** são estados que ele gostaria de alcançar; **intenções** são objetivos aos quais ele se comprometeu após deliberar.
 
 *Diagrama adaptado da figura “A Schematic Model of a BDI agent”, em Hexmoor, Venkata e Hayes, “Modelling social norms in multiagent systems”,* Journal of Experimental & Theoretical Artificial Intelligence *18(1), 2006. DOI: 10.1080/09528130500466783.*
 
