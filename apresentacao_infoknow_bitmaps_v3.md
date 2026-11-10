@@ -277,6 +277,8 @@ mundos possíveis completos.
 
 **Limite importante:** o fato de um teste de conjunção ser linear **não torna automaticamente linear** a revisão completa. Negar a disjunção de fórmulas e construir regiões exclusivas pode exigir fórmulas mais complexas ou uma decomposição em várias conjunções.
 
+**Charles vs ChatGPT 6**: o fato acima a IA assumiu! É o senso comum sobre o princípio da explosão combinatória. O que a IA não sabe é que a unidade carbono tem o rascunho de uma prova de que se as bases são compostas apenas por conjunções, o resultado é também uma base que só contém conjunções. A IA não sabe porque eu ainda não publiquei!!!
+
 O objetivo seguinte é acelerar **testes e composições elementares** sobre conjunções, sem confundir isso com resolver toda a complexidade do operador.
 
 ---
