@@ -5,38 +5,74 @@ paginate: true
 math: mathjax
 ---
 
-# Atualização de crenças sob incerteza em agentes BDI
+# 1. Atualização de crenças sob incerteza em agentes BDI
 
-**Da representação de estados epistêmicos à computação com bitmaps**
+**Da estrutura algébrica dos estados epistêmicos à representação por bitmaps**
 
-Charles A. N. Costa · Pesquisa de doutorado · UnB
+Charles A. N. Costa · UnB
 
-**Ideia central:** propor um operador algébrico de atualização de crenças para agentes BDI e uma representação computacional eficiente para conjunções de literais.
+**Base formal:** Costa, Souza e Ralha, *An Algebraic Structuring of Epistemic States for BDI Agents in Uncertain Environments*, AAMAS 2026.
+
+**Proposta computacional:** representação de conjunções de literais por dois bitmaps (Costa e Ralha, *Bitwise representation of possible worlds semantics*, manuscrito WPOS 2026).
 
 ---
 
 # 2. O paradigma BDI
 
-Um agente BDI segue o modelo de raciocínio prático de Bratman:
+Um agente BDI segue um ciclo de percepção, revisão de crenças, deliberação e ação:
 
 ```mermaid
 flowchart LR
-    B["Crenças (Beliefs)\nO que o agente considera verdadeiro"]
-    D["Desejos (Desires)\nEstados que gostaria de alcançar"]
-    S{"Seleção\nde objetivos e planos"}
-    I["Intenções (Intentions)\nCompromissos assumidos"]
-    A["Execução de ações"]
-    B --> S
-    D --> S
-    S --> I --> A
-    A -. "Percepções" .-> B
+    ENV["Ambiente"]
+
+    subgraph AG["Agente BDI"]
+        P["Percepções"]
+        BRF["Função de revisão
+de crenças"]
+        B["Crenças
+(Beliefs)"]
+        O["Geração de opções"]
+        D["Desejos
+(Desires)"]
+        F["Filtragem / deliberação"]
+        I["Intenções
+(Intentions)"]
+        PS["Seleção de plano"]
+        EX["Execução de ação"]
+    end
+
+    ENV -->|estímulos / mudanças| P
+    P --> BRF --> B
+    B --> O --> D
+    B --> F
+    D --> F --> I
+    I --> PS --> EX
+    EX -->|ações| ENV
+    B -. contexto .-> PS
 ```
 
-**Crenças** descrevem o agente e o ambiente; **desejos** são objetivos potencialmente conflitantes; **intenções** são objetivos que o agente decidiu perseguir.
+**Crenças** descrevem o que o agente considera verdadeiro; **desejos** são estados que ele gostaria de alcançar; **intenções** são objetivos aos quais ele se comprometeu após deliberar.
+
+*Diagrama adaptado da figura “A Schematic Model of a BDI agent”, em Hexmoor, Venkata e Hayes, “Modelling social norms in multiagent systems”,* Journal of Experimental & Theoretical Artificial Intelligence *18(1), 2006. DOI: 10.1080/09528130500466783.*
 
 ---
 
-# 3. Programando agentes: AgentSpeak e Jason
+# 3. Por que precisamos de uma plataforma para agentes BDI?
+
+O modelo BDI descreve **como um agente delibera** usando crenças, desejos e intenções, mas não determina, por si só, como construir e executar esses agentes em software.
+
+Uma plataforma de programação BDI é importante porque transforma esses conceitos em mecanismos executáveis:
+
+- **Base de crenças** para consultar e atualizar informações;
+- **Metas e eventos** para orientar o ciclo de raciocínio;
+- **Planos** para associar condições à execução de ações;
+- **Interpretador** para selecionar e executar os planos.
+
+**É nesse contexto que surge o Jason:** uma plataforma de implementação de agentes em AgentSpeak, amplamente utilizada em pesquisa e ensino de sistemas multiagentes.
+
+---
+
+# 4. Programando agentes: AgentSpeak e Jason
 
 O agente interage com o ambiente por meio da execução de planos. Um plano tem **evento de disparo**, **contexto** (condição sobre as crenças) e **corpo** (ações).
 
@@ -56,7 +92,7 @@ flowchart LR
 
 ---
 
-# 4. A base de crenças e o problema da ausência de informação
+# 5. A base de crenças e o problema da ausência de informação
 
 Uma base de crenças armazena literais: átomos proposicionais ou suas negações.
 
@@ -77,7 +113,7 @@ flowchart LR
 
 ---
 
-# 5. Dois mundos possíveis
+# 6. Dois mundos possíveis
 
 Saber apenas que é quarta-feira não informa se chove ou não.
 
@@ -91,7 +127,28 @@ Na interpretação modal, aquilo em que o agente acredita deve ser verdadeiro em
 
 ---
 
-# 6. Do estado de crenças ao estado epistêmico
+# 7. De conjuntos de literais a conjunções
+
+Sobre o alfabeto $At=\{Q,C\}$, cada **mundo possível completo** determina o valor de verdade de todos os átomos e pode ser descrito por um conjunto consistente de literais.
+
+| Mundo | Conjunto de literais | Conjunção equivalente |
+|---|---|---|
+| $w_1$ | $\{Q,\neg C\}$ | $Q\land\neg C$ |
+| $w_2$ | $\{Q,C\}$ | $Q\land C$ |
+
+A interpretação é a mesma: os literais do conjunto devem ser verdadeiros **simultaneamente**, por isso os conectamos por $\land$.
+
+$$
+w_1\models Q\land\neg C
+$$
+
+Já a descrição parcial $\{Q\}$ corresponde à fórmula $Q$ e **não identifica um único mundo completo**: seus modelos incluem tanto $w_1$ quanto $w_2$.
+
+**Assim, uma conjunção de literais pode representar um mundo completo ou um conjunto de mundos compatíveis**, dependendo de quais átomos aparecem nela.
+
+---
+
+# 8. Do estado de crenças ao estado epistêmico
 
 Suponha que, às quartas-feiras, a chance de chover seja de apenas **30%**.
 
@@ -107,7 +164,7 @@ O agente passa a representar não apenas **quais mundos são possíveis**, mas t
 
 ---
 
-# 7. CAN+: estados epistêmicos em agentes BDI
+# 9. CAN+: estados epistêmicos em agentes BDI
 
 CAN+ permite modelar agentes cujas crenças são organizadas em **estados epistêmicos**, cada um associado a um domínio de conhecimento relevante.
 
@@ -125,209 +182,366 @@ Diferentemente de AgentSpeak/Jason, CAN+ é apresentada aqui como uma **linguage
 
 ---
 
-# 8. Crenças ponderadas
+# 10. Estados epistêmicos e crenças ponderadas
 
-No modelo discutido, uma crença ponderada associa uma fórmula proposicional a um peso inteiro:
+No CAN+, um estado epistêmico associa um grau de plausibilidade a cada mundo possível:
 
-$$ (\varphi, k),\qquad k\in\mathbb Z. $$
+$$\Phi:\Omega\to\mathbb{Z}_{\infty},\qquad \mathbb{Z}_{\infty}=\mathbb{Z}\cup\{-\infty,+\infty\}.$$
 
-| Peso | Interpretação intuitiva |
-|:---:|---|
-| $k>0$ | Grau de possibilidade / plausibilidade |
-| $k=0$ | Ignorância |
-| $k<0$ | Grau de impossibilidade |
+Uma base de crenças ponderadas é um conjunto de pares $(\varphi,m)$, com $m\in\mathbb Z$, cujas fórmulas são **mutuamente incompatíveis**: para pares distintos, $\varphi_i\land\varphi_j$ é insatisfatível.
 
-Quanto maior o peso, mais preferível a crença no ordenamento adotado.
+A base induz o estado epistêmico:
 
-**Figura conceitual:** `impossibilidade  ←  −3  −2  −1  0  +1  +2  +3  →  possibilidade`
+$$\Phi_B(\omega)=\begin{cases}m,&\text{se }(\varphi,m)\in B\text{ e }\omega\models\varphi,\\0,&\text{caso contrário.}\end{cases}$$
+
+**Interpretação:** valores maiores representam maior plausibilidade; o zero é o valor padrão fora das fórmulas representadas.
+
+*Fonte: definições 2.1, 2.4 e 2.5 do artigo (AAMAS 2026).*
 
 ---
 
-# 9. Por que atualizar crenças?
+# 11. Por que revisar crenças ponderadas?
 
-Novas informações podem modificar a base e exigir tratamento de conflitos.
+A chegada de novas informações modifica os **graus de plausibilidade dos mundos possíveis**, sem exigir que todos recebam a mesma alteração.
 
 ```mermaid
 flowchart LR
- B["Crenças atuais"] --> U["Operador de\natualização"]
- N["Nova informação"] --> U
- U --> R["Base resultante\ncom tratamento de conflitos"]
+ A["Base ponderada A"] --> R["Revisão de crenças"]
+ B["Base ponderada B"] --> R
+ R --> N["Nova base ponderada"]
 ```
 
-No exemplo do clima, $C$ e $\neg C$ não podem ser simultaneamente verdadeiros no mesmo mundo. A ordenação epistêmica contribui para escolher como tratar informações conflitantes.
+Na revisão proposta, os mundos que satisfazem **A e B** têm seus pesos somados. Mundos representados por apenas uma das bases preservam seus pesos.
+
+**Importante:** a consistência exigida é interna a cada base ponderada: fórmulas distintas da mesma base não compartilham modelos.
+
+*Fonte: definição 4.2 e explicação da figura 1 do artigo.*
 
 ---
 
-# 10. Nossa proposta: uma estrutura de grupo
+# 12. Nosso operador de revisão: $\oplus_s$
 
-A motivação da pesquisa é substituir a estrutura algébrica do operador de atualização de CAN+ por um operador com propriedades de **grupo**.
+Sejam $A,B\in G$ duas bases de crenças ponderadas. A **definição 4.2** do artigo estabelece:
 
-```mermaid
-flowchart LR
- M["Estrutura de CAN+\nmonóide, conforme a proposta discutida"] --> G["Novo operador\ncom estrutura de grupo"]
- G --> S["Manipulação simbólica\npor soma e inversos"]
- S --> P["Planejamento reverso\ne agendamento de intenções"]
-```
+$$A\oplus_s B=A_B^+\cup A_B^-\cup B_A^-$$
 
-A disponibilidade de elementos inversos permite raciocinar algebricamente sobre alterações nas crenças.
+$$A_B^+=\{(\alpha\land\beta,m+n)\mid(\alpha,m)\in A,\ (\beta,n)\in B\}$$
+
+$$A_B^-=\{(\alpha\land\neg\bigvee B^*,m)\mid(\alpha,m)\in A\}$$
+
+$$B_A^-=\{(\beta\land\neg\bigvee A^*,n)\mid(\beta,n)\in B\}$$
+
+Aqui, $C^*=\{\varphi\mid(\varphi,k)\in C\}$: as fórmulas de $C$ sem seus pesos. Pares com fórmulas insatisfatíveis são descartados.
+
+**Interpretação:** somar os pesos na interseção e manter os valores nas regiões exclusivas.
 
 ---
 
-# 11. Propriedades do operador proposto
+# 13. Propriedades algébricas: grupo abeliano
 
-Seja $\oplus$ a operação que combina duas bases ponderadas e $e$ o elemento neutro.
+O operador $\oplus_s$ é fechado no conjunto de bases ponderadas e induz um **grupo abeliano sobre classes de equivalência semântica**:
 
-| Propriedade | Expressão |
+$$\mathrm{G}=\langle G/{\equiv},\oplus_s\rangle$$
+
+| Propriedade | Resultado (sobre equivalência $\equiv$) |
 |---|---|
-| Fechamento | $B_1\oplus B_2\in\mathcal B$ |
-| Associatividade | $(B_1\oplus B_2)\oplus B_3=B_1\oplus(B_2\oplus B_3)$ |
-| Comutatividade | $B_1\oplus B_2=B_2\oplus B_1$ |
-| Neutro | $B\oplus e=B$ |
-| Inverso | $B\oplus(-B)=e$ |
+| Associatividade | $(A\oplus_s B)\oplus_s C\equiv A\oplus_s(B\oplus_s C)$ |
+| Comutatividade | $A\oplus_s B\equiv B\oplus_s A$ |
+| Neutro | $A\oplus_s\varnothing\equiv A$ |
+| Inverso | $-A=\{(\alpha,-m)\mid(\alpha,m)\in A\}$ e $A\oplus_s(-A)\equiv\varnothing$ |
 
-**Intuição do inverso:** trocar o sinal dos pesos associados às crenças ponderadas.
+**A distinção é essencial:** bases diferentes na sintaxe podem induzir o mesmo estado epistêmico. O teorema 4.14 prova a estrutura de grupo no quociente $G/{\equiv}$, não a igualdade literal de todas as bases.
+
+*Fonte: proposições 4.5, 4.9, 4.11–4.13 e teorema 4.14.*
 
 ---
 
-# 12. O custo da satisfatibilidade
+# 14. Como funciona a revisão? Diagrama de Venn
 
-A verificação de satisfatibilidade de **fórmulas proposicionais gerais** (SAT) é NP-completa.
+![w:680 Diagrama de Venn dos modelos de A e B](figura_venn_operador.png)
 
-Mas, para uma **conjunção de literais**, basta verificar se algum átomo aparece nas duas polaridades:
+**Região comum:** $A_B^+$ recebe $m+n$. **Regiões exclusivas:** $A_B^-$ mantém $m$ e $B_A^-$ mantém $n$.
 
-$$ F=a\land b\land\neg c\land\neg a\quad\Rightarrow\quad\text{insatisfatível}. $$
+*Diagrama redesenhado a partir da figura 1 e da definição 4.2 do artigo AAMAS 2026.*
+
+---
+
+# 15. O custo da satisfatibilidade
+
+O operador $\oplus_s$, **em sua forma geral**, envolve testes de satisfatibilidade proposicional; o problema SAT é NP-completo.
+
+Para uma **conjunção de literais**, entretanto, basta detectar se um átomo aparece tanto positivamente quanto negado:
+
+$$F=a\land b\land\neg c\land\neg a\quad\Rightarrow\quad\mathrm{SAT}(F)=\mathrm{falso}.$$
 
 ```mermaid
 flowchart LR
- F["Conjunção de literais"] --> T{"Há um átomo p\ne também ¬p?"}
+ F["Conjunção de literais"] --> T{"Existe p e ¬p?"}
  T -->|Sim| N["Insatisfatível"]
  T -->|Não| S["Satisfatível"]
 ```
 
-Esse teste é linear no tamanho da conjunção usando uma estrutura adequada para registrar ocorrências.
+A verificação estrutural tem custo linear no número de literais lidos, antes da otimização com bitmaps.
+
+*Fonte do enquadramento sobre SAT: seção 4.1 do artigo. A otimização por bitmaps é proposta computacional adicional.*
 
 ---
 
-# 13. Preservar conjunções na atualização
+# 16. Restringir fórmulas a conjunções
 
-A proposta considera a propriedade de que **combinar bases formadas por conjunções devolva crenças também expressas como conjunções**, sob as hipóteses estabelecidas para o operador.
+O artigo apresenta regras de simplificação para reescrever fórmulas e reduzir o uso de disjunções; isso pode facilitar verificações de satisfatibilidade (seção 4.2).
 
-Um alfabeto proposicional finito $\mathcal A$, com $n=|\mathcal A|$ átomos, admite:
+Com um alfabeto finito de $n$ átomos, há:
 
-$$ |W|=2^n $$
+$$|\Omega|=2^n$$
 
-valorações completas (mundos possíveis).
+mundos possíveis completos.
 
-**Distinção importante:** verificar *uma conjunção* pode levar $O(n)$, mas **enumerar explicitamente os $2^n$ mundos** tem custo exponencial em $n$. Qualquer afirmação de linearidade do operador completo precisa explicitar quais grandezas são consideradas entrada.
+**Limite importante:** o fato de um teste de conjunção ser linear **não torna automaticamente linear** a revisão completa. Negar a disjunção de fórmulas e construir regiões exclusivas pode exigir fórmulas mais complexas ou uma decomposição em várias conjunções.
+
+O objetivo seguinte é acelerar **testes e composições elementares** sobre conjunções, sem confundir isso com resolver toda a complexidade do operador.
 
 ---
 
-# 14. Próximo desafio: representação eficiente
+# 17. Próximo desafio: representação eficiente
 
-Já sabemos explorar a estrutura especial das conjunções de literais para testar satisfatibilidade sem recorrer ao SAT geral.
+Para executar o operador da definição 4.2, é útil verificar rapidamente se duas conjunções podem compartilhar algum mundo possível.
 
 ```mermaid
 flowchart LR
- A["Conjunções de literais"] --> B["Verificação estrutural\nde inconsistências"]
- B --> C["Como representar e\ncomparar mais rapidamente?"]
- C --> D["Dois bitmaps\npor fórmula"]
+ A["Fórmulas como conjunções"] --> B["Verificar compatibilidade"]
+ B --> C["Calcular interseções"]
+ C --> D["Representar literais em bits"]
 ```
 
-**Transição:** transformar presença e polaridade dos literais em operações nativas sobre bits.
+**Ideia computacional:** associar cada átomo a um índice fixo e codificar uma conjunção por **dois bitmaps**, um para ocorrências positivas e outro para negativas.
+
+*Esta representação é a proposta de implementação discutida nesta apresentação; não faz parte da definição 4.2 publicada no artigo.*
 
 ---
 
-# 15. Proposta: uma conjunção = dois bitmaps
+# 18. Um alfabeto finito e uma função de ranking
 
-Fixamos um alfabeto finito e um índice para cada átomo:
+Seja um **alfabeto proposicional finito** $\mathcal A=\{a_1,\dots,a_n\}$, com $|\mathcal A|=n$.
 
-$$\mathcal A=\{a,b,c,d\},\quad \rho(a)=0,\ \rho(b)=1,\ \rho(c)=2,\ \rho(d)=3.$$
+A proposta estabelece uma **bijeção** (função de ranking):
 
-Representamos $F=a\land\neg b\land d$ pelo par $(P_F^+,P_F^-)$:
+$$r:\mathcal A\xrightarrow{\sim}\{1,2,\ldots,n\}.$$
 
-| Bit/átomo | $d$ (3) | $c$ (2) | $b$ (1) | $a$ (0) |
+Para $\mathcal A=\{a,b,c,d\}$, podemos adotar $r(a)=1$, $r(b)=2$, $r(c)=3$ e $r(d)=4$.
+
+| Átomo | $a$ | $b$ | $c$ | $d$ |
 |---|:---:|:---:|:---:|:---:|
-| **$P_F^+$** | **1** | 0 | 0 | **1** |
-| **$P_F^-$** | 0 | 0 | **1** | 0 |
+| Ranking $r$ | 1 | 2 | 3 | 4 |
 
-**Resultado:** $P_F^+=1001_2$ e $P_F^-=0010_2$.
+**Por que isso importa?** O mesmo átomo ocupa sempre a mesma posição em qualquer fórmula, permitindo comparar bitmaps diretamente.
 
-Um bit 1 em $P^+$ indica ocorrência positiva; um bit 1 em $P^-$ indica ocorrência negativa. Dois bits 0 significam ausência do átomo.
+*Fonte: seção 3 do manuscrito WPOS 2026. Na implementação Java, a posição física do bit pode ser `r(a)-1`.*
 
 ---
 
-# 16. Satisfatibilidade por uma operação bitwise
+# 19. Definição formal: um par de bitmaps
 
-Uma conjunção é satisfatível **se, e somente se**, nenhum átomo está nos dois bitmaps:
+Para cada conjunção de literais $F$, usamos dois bitmaps de comprimento $n$:
 
-$$\mathrm{SAT}(F)\iff (P_F^+\mathbin{\land}P_F^-)=0.$$
+$$F\longleftrightarrow(P_F^+,P_F^-).$$
 
-| Exemplo | $P^+$ | $P^-$ | $P^+\mathbin{\land}P^-$ | Resultado |
+$$P_F^+[i]=1\iff a_i\in\mathrm{Lit}(F)$$
+
+$$P_F^-[i]=1\iff\neg a_i\in\mathrm{Lit}(F)$$
+
+**Exemplo:** $F=a\land b\land\neg c\land d$.
+
+| Átomo / posição | $a$ (1) | $b$ (2) | $c$ (3) | $d$ (4) |
+|---|:---:|:---:|:---:|:---:|
+| Positivos $P_F^+$ | **1** | **1** | 0 | **1** |
+| Negativos $P_F^-$ | 0 | 0 | **1** | 0 |
+
+**Representação visual:** $(1101,0010)$ — bits exibidos na ordem crescente do ranking.
+
+*Um átomo ausente tem ambos os bits iguais a zero. Fonte: seção 3 do manuscrito WPOS 2026.*
+
+---
+
+# 20. Definição 1 — satisfatibilidade
+
+Uma conjunção $F$ é satisfatível se, e somente se, nenhum átomo ocorrer **simultaneamente nas formas positiva e negativa**:
+
+$$\mathrm{SAT}(F)\iff(P_F^+\land P_F^-)=0.$$
+
+| Conjunção | $P^+$ | $P^-$ | AND bit a bit | Resultado |
 |---|:---:|:---:|:---:|---|
-| $a\land\neg b\land d$ | `1001` | `0010` | `0000` | Satisfatível |
-| $a\land\neg a\land c$ | `0101` | `0001` | `0001` | Insatisfatível |
+| $a\land b\land\neg c\land d$ | `1101` | `0010` | `0000` | Satisfatível |
+| $a\land\neg a\land c$ | `1010` | `1000` | `1000` | Insatisfatível |
 
-**Para até 64 átomos**, se cada bitmap for um `long` em Java, a checagem usa um `AND` bit a bit e uma comparação com zero: custo constante no modelo de palavras de máquina.
+**Uma operação AND e uma comparação com zero**, quando os bitmaps cabem em uma palavra de máquina.
+
+*Fonte: definição 1 do manuscrito WPOS 2026; `\land` é usado nas fórmulas para simbolizar o AND bit a bit.*
 
 ---
 
-# 17. Conjunção de fórmulas = OR entre bitmaps
+# 21. Definição 2 — consequência lógica
 
-Dadas duas conjunções $F$ e $G$, o resultado de $F\land G$ é:
+Se $F$ e $G$ são **conjunções satisfatíveis**, então $F\models G$ se, e somente se, cada literal de $G$ também ocorre em $F$:
 
-$$P_{F\land G}^+=P_F^+\mathbin{|}P_G^+,\qquad P_{F\land G}^-=P_F^-\mathbin{|}P_G^-.$$
+$$F\models G\iff\mathrm{Lit}(G)\subseteq\mathrm{Lit}(F).$$
 
-**Exemplo:** $F=a\land\neg b$ e $G=c\land d$.
+Na representação por bitmaps:
+
+$$F\models G\iff
+\begin{cases}
+P_F^+\land P_G^+=P_G^+\\
+P_F^-\land P_G^-=P_G^-
+\end{cases}$$
+
+**Exemplo:** $F=a\land\neg b\land c$, $G=\neg b\land c$.
 
 | Fórmula | $P^+$ | $P^-$ |
 |---|:---:|:---:|
-| $F$ | `0001` | `0010` |
-| $G$ | `1100` | `0000` |
-| **$F\land G$** | **`1101`** | **`0010`** |
+| $F$ | `1010` | `0100` |
+| $G$ | `0010` | `0100` |
 
-O resultado codifica $a\land\neg b\land c\land d$, sem precisar construir ou percorrer uma árvore sintática.
+Ambos os testes de inclusão são verdadeiros; logo, **$F\models G$**.
+
+*Fonte: definição 2 do manuscrito WPOS 2026.*
 
 ---
 
-# 18. Satisfatibilidade de $F\land G$ sem construir a fórmula
+# 22. Definição 3 — conjunção por OR bit a bit
 
-Se $F$ e $G$ **já são satisfatíveis**, só precisamos detectar conflitos *entre* as fórmulas:
+A conjunção $H=F\land G$ é representada pela **união** das posições marcadas em cada bitmap:
+
+$$H=(P_F^+\lor P_G^+,\ P_F^-\lor P_G^-).$$
+
+**Exemplo:** $F=a\land\neg b\land c$ e $G=a\land d$.
+
+| Fórmula | $P^+$ | $P^-$ |
+|---|:---:|:---:|
+| $F$ | `1010` | `0100` |
+| $G$ | `1001` | `0000` |
+| **$H=F\land G$** | **`1011`** | **`0100`** |
+
+Portanto, $H=a\land\neg b\land c\land d$.
+
+**Observação:** a representação também expressa conjunções inconsistentes; depois da composição, a satisfatibilidade pode ser testada com a definição 1.
+
+*Fonte: definição 3 do manuscrito WPOS 2026.*
+
+---
+
+# 23. Aplicação: interseção de modelos no operador $\oplus_s$
+
+Para decidir se duas conjunções **já satisfatíveis** $F$ e $G$ compartilham algum modelo, basta verificar conflitos cruzados:
 
 $$\mathrm{SAT}(F\land G)\iff
-\Big[(P_F^+\mathbin{\land}P_G^-)\mathbin{|}(P_F^-\mathbin{\land}P_G^+)\Big]=0.$$
+\big[(P_F^+\land P_G^-)\lor(P_F^-\land P_G^+)\big]=0.$$
 
 **Exemplo:** $F=a\land\neg b$ e $G=\neg a\land c$.
 
-| Teste de conflito | Valor |
+| Verificação | Resultado (ordem $a,b,c,d$) |
 |---|:---:|
-| $P_F^+\ \land\ P_G^-$ | `0001` |
-| $P_F^-\ \land\ P_G^+$ | `0000` |
-| **OR dos conflitos** | **`0001`** |
+| $P_F^+\land P_G^-$ | `1000` |
+| $P_F^-\land P_G^+$ | `0000` |
+| União dos conflitos | **`1000`** |
 
-**Conclusão:** $F\land G$ é insatisfatível porque $a$ e $\neg a$ aparecem juntos. Se a satisfatibilidade individual não for conhecida, também é necessário testar conflitos internos de $F$ e $G$.
+Como há conflito, $F\land G$ é insatisfatível — essas duas conjunções não contribuem para a região compartilhada $A_B^+$ da revisão.
+
+**Escopo:** acelera verificações elementares; não resolve, sozinho, a construção das regiões exclusivas ou toda a complexidade de $\oplus_s$.
 
 ---
 
-# 19. Implementação e contribuição esperada
+# 24. Alternativas para manipular conjunções em Java
 
-```java
-record Conjunction(long positive, long negative) {
-    boolean isSatisfiable() {
-        return (positive & negative) == 0L;
-    }
-    boolean isCompatibleWith(Conjunction other) {
-        return ((positive & other.negative)
-              | (negative & other.positive)) == 0L;
-    }
-    Conjunction and(Conjunction other) {
-        return new Conjunction(
-            positive | other.positive,
-            negative | other.negative);
-    }
-}
-```
+| Abordagem | Como representa ou verifica fórmulas |
+|---|---|
+| **Bitwise (nossa proposta)** | Um par de bitmaps por conjunção; operações bit a bit para satisfatibilidade, consequência e composição |
+| **HashSet** | Conjuntos de literais; consultas de pertinência para detectar contradições e verificar inclusão |
+| **LogicNG — MiniSat** | Solver SAT de propósito geral integrado à biblioteca de lógica proposicional Java |
+| **LogicNG — Glucose** | Outra implementação de solver SAT disponível no ecossistema LogicNG |
 
-**Contribuição computacional:** uma representação compacta, com operações de satisfatibilidade e composição executadas por instruções bitwise quando o alfabeto cabe em uma palavra.
+**Motivação da comparação:** confrontar uma representação especializada para conjunções com uma estrutura de dados convencional e com solvers gerais.
 
-**Escalabilidade:** para mais de 64 átomos, usar vetores de palavras ou `BitSet`; o custo cresce com o número de palavras, $O(\lceil n/w\rceil)$. A representação por bitmaps acelera as operações elementares, mas **não elimina automaticamente o custo exponencial de enumerar mundos possíveis**.
+*Nota: o custo de representar e preparar as fórmulas deve ser distinguido do custo de verificá-las.*
 
+---
+
+# 25. Síntese e próximos passos
+
+**Duas contribuições complementares:**
+
+- **Algébrica:** o operador $\oplus_s$ estrutura classes de equivalência de bases de crenças como um grupo abeliano, permitindo raciocínio equacional e inversos.
+- **Computacional:** representar conjunções de literais com $(P^+,P^-)$ para realizar verificações lógicas com operações bitwise.
+
+Para um alfabeto que caiba em uma palavra de máquina, as operações primitivas sobre os bitmaps têm custo $O(1)$; para $n$ átomos em palavras de $w$ bits, o custo cresce com $O(\lceil n/w\rceil)$.
+
+**Próximos passos:** estudar a integração com bases de crenças BDI e avaliar desempenho, consumo de memória e as demais operações lógicas.
+
+*Fontes: artigo AAMAS 2026; manuscrito WPOS 2026.*
+
+---
+
+# 26. Obrigado!
+
+**Charles A. N. Costa**
+
+**Contato:** [charles.costa@camara.leg.br](mailto:charles.costa@camara.leg.br)
+
+*Perguntas e comentários são bem-vindos.*
+
+---
+
+# 27. FIM
+
+**A apresentação principal termina aqui.**
+
+---
+
+<!-- _class: compact -->
+# 28. Material complementar — Experimento JMH: conjunções satisfatíveis
+
+**Tempo médio por invocação de benchmark (ms/op)**, JMH `AverageTime`, `Cnt = 25`. Cada célula apresenta **Score ± Error**.
+
+| Algoritmo | 1.000 | 5.000 | 10.000 |
+|---|---:|---:|---:|
+| **Bitwise** | 9,035 ± 0,175 | 8,976 ± 0,166 | 9,330 ± 0,293 |
+| **HashSet** | **4,156 ± 0,090** | **4,084 ± 0,035** | **4,148 ± 0,069** |
+| MiniSat | 13,750 ± 0,098 | 13,687 ± 0,238 | 16,661 ± 1,953 |
+| Glucose | 17,601 ± 0,333 | 17,559 ± 0,125 | 17,890 ± 1,105 |
+
+Os valores de 1.000, 5.000 e 10.000 são o **parâmetro `iterations` do benchmark**, não a quantidade de observações estatísticas JMH (`Cnt`).
+
+**Menor tempo é melhor.** Nesta versão revisada, o HashSet foi o mais rápido nas três configurações.
+
+*Fonte: `Benchmark_Revised_Output_All.txt`, resultados JMH anteriormente discutidos. Não são as tabelas do manuscrito WPOS.*
+
+---
+
+<!-- _class: compact -->
+# 29. Material complementar — Experimento JMH: conjunções insatisfatíveis
+
+**Tempo médio por invocação de benchmark (ms/op)**, JMH `AverageTime`, `Cnt = 25`. Cada célula apresenta **Score ± Error**.
+
+| Algoritmo | 1.000 | 5.000 | 10.000 |
+|---|---:|---:|---:|
+| **Bitwise** | 9,889 ± 0,281 | 9,592 ± 0,181 | 9,460 ± 0,111 |
+| **HashSet** | **4,145 ± 0,026** | **4,143 ± 0,036** | **4,117 ± 0,021** |
+| MiniSat | 7,412 ± 0,142 | 7,388 ± 0,183 | 7,367 ± 0,207 |
+| Glucose | 9,673 ± 0,588 | 9,414 ± 0,400 | 9,981 ± 0,471 |
+
+**Neste ensaio**, a ordem de desempenho foi: HashSet, MiniSat e, depois, Bitwise/Glucose com resultados próximos dependendo do parâmetro.
+
+*Fonte: `Benchmark_Revised_Output_All.txt`. Resultados de satisfatibilidade em JMH; valores não devem ser confundidos com tempos de inicialização e operação do PDF WPOS.*
+
+---
+
+# 30. Material complementar — Interpretação dos resultados JMH
+
+**O resultado experimental não confirmou, até aqui, a superioridade global de desempenho da implementação bitwise.**
+
+- O **HashSet** foi o mais rápido nos dois cenários: aproximadamente **4,1 ms/op**, contra cerca de **9–10 ms/op** da implementação bitwise.
+- O desempenho de **MiniSat e Glucose** variou entre entradas satisfatíveis e insatisfatíveis; diferenças de caminho de execução e preparação dos solvers podem influenciar a comparação.
+- Tempos quase constantes entre os parâmetros 1.000, 5.000 e 10.000 sugerem **examinar exatamente o trabalho executado por invocação**, antes de interpretar a escala do problema.
+
+**Interpretação:** a complexidade $O(1)$ de uma operação bitwise sobre uma palavra não garante que o *benchmark completo* seja mais rápido. Há custos de estrutura de dados, iteração, chamadas e preparo dos dados que precisam ser isolados.
+
+**Próximo experimento:** medir separadamente conversão/carregamento, teste individual de satisfatibilidade e processamento de lotes idênticos, verificando equivalência do trabalho entre os algoritmos.
