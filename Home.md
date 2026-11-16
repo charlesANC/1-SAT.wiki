@@ -77,6 +77,12 @@ Uma plataforma de programação BDI é importante porque transforma esses concei
 O agente interage com o ambiente por meio da execução de planos. Um plano tem **evento de disparo**, **contexto** (condição sobre as crenças) e **corpo** (ações).
 
 ```text
++!caminhar : ~chuva <-
+    .print("Vou caminhar!").
+```
+ou 
+
+```text
 +!caminhar : not chuva <-
     .print("Vou caminhar!").
 ```
