@@ -172,10 +172,10 @@ Sobre o alfabeto $At=\{Q,C\}$, cada **mundo possível completo** determina o val
 
 | Mundo | Conjunto de literais | Conjunção equivalente |
 |---|---|---|
-| $w_1$ | $\{ Q,\neg C\}$ | $Q \land \neg C$ |
-| $w_2$ | {$Q, C$} | $Q \land C$ |
-| $w_3$ | {$ \neg Q, C$} | $ \neg Q\land C$ |
-| $w_4$ | {$ \neg Q, \neg C$} | $ \neg Q \land \neg C$ |
+| $w_1$ | { $ Q,\neg C $ } | $Q \land \neg C$ |
+| $w_2$ | { $Q, C$ } | $Q \land C$ |
+| $w_3$ | { $ \neg Q, C$ } | $ \neg Q\land C$ |
+| $w_4$ | { $ \neg Q, \neg C$ } | $ \neg Q \land \neg C$ |
 
 A interpretação é a mesma: os literais do conjunto devem ser verdadeiros **simultaneamente**, por isso os conectamos por $\land$.
 
