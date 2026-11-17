@@ -19,7 +19,7 @@ Orientadora: Prof. Dr. Célia Ghedini Ralha
 
 ---
 
-# 2. Plano de aula
+# 2. Plano
 
 **Objetivo**: Explicar o que é revisão de crenças e porque ela é necessária.
 
