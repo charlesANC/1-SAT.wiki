@@ -184,3 +184,21 @@ $$
 Já a descrição parcial $\{Q\}$ corresponde à fórmula $Q$ e **não identifica um único mundo completo**: seus modelos incluem tanto $w_1$ quanto $w_2$.
 
 **Assim, uma conjunção de literais pode representar um mundo completo ou um conjunto de mundos compatíveis**, dependendo de quais átomos nela aparecem.
+
+---
+
+# 10. Da base de crenças ao estado epistêmico
+
+* Um estado epistêmico é o conjunto de todos os mundos que o agente acredita serem possíveis, dada uma determinada situação.
+
+```mermaid
+flowchart TD
+ E["Estado epistêmico"] --> W1["w₁: Q ∧ ¬C\nPreferível · 70%"]
+ E <--> W2["w₂: Q ∧ C\nMenos provável · 30%"]
+```
+
+O agente passa a representar não apenas **quais mundos são possíveis**, mas também **uma preferência/ordenação entre eles**. Comunicar o estado epistêmico é comunicar ambos.
+
+*As porcentagens ilustram a intuição; uma ordenação de plausibilidade não precisa ser uma distribuição de probabilidades.*
+
+---
