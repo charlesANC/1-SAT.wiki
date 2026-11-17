@@ -211,9 +211,4 @@ flowchart LR
     W0 --> W1
     W0 --> W2
 ```
-
-O agente passa a representar não apenas **quais mundos são possíveis**, mas também **uma preferência/ordenação entre eles**. Comunicar o estado epistêmico é comunicar ambos.
-
-*As porcentagens ilustram a intuição; uma ordenação de plausibilidade não precisa ser uma distribuição de probabilidades.*
-
 ---
