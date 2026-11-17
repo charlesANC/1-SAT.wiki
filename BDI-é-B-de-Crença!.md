@@ -266,9 +266,21 @@ hoje_e_quarta_feira.
 
 # 14. Revisão de crenças
 
-* 
-* 
-* 
+* A teoria da mudança de crenças (Belief change theory) estuda formas racionais de atualizar uma base de crenças, tendo como base algum critério para resolver dilemas.
+
+* Input: Nova informação confrontada com a base de crenças.
+
+* Operações de mudança de crença:
+  * Expansão: Consiste em simplesmente adicionar o input, sem se preocupar com a consistência.
+  * Contração: Consiste em eliminar uma crença e todas as outras que permitam deduzi-la, para restaurar a consistência perdida.
+  * Revisão: Consiste em adicionar o input e remover o mínimo possível de crenças para evitar contradições.
+    * Há uma relação entre Expansão + Contração e Revisão.
+
+* Existem outros: Consolidação, Fusão, Revisão iterada, Revisão não priorizada, etc.
+
+* Postulados AGM definem os requisitos que alguns operadores de mudança de crenças devem ter, seguindo alguns critérios.
+  * Primazia da nova informação.
+  * Mudança mínima.
 
 ---
 
