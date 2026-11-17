@@ -240,6 +240,7 @@ hoje_e_quarta_feira.
   * Ex.: $B = \{A, \neg A\}$, temos $A \land \neg A = \bot \implies \mathcal{L}$. 
   * Princípio da explosão: Sob uma base inconsistente, qualquer proposição pode ser deduzida ou provada verdadeira!
 
+* Jason, como outras linguagens, ***contorna*** o problema!
 ---
 
 # 12. Gerenciamento manual de crenças
