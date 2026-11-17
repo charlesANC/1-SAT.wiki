@@ -196,10 +196,10 @@ flowchart LR
     %% Mundo real fora do conjunto de crença (quebra a reflexividade global)
     W0(("<b>w₀</b>: Q"))
 
-    subgraph Crenca ["Conjunto de Crença do Agente (KD45)"]
+    subgraph Crença ["Estado epistêmico (KD45)"]
         direction TB
-        W1(("<b>w₁</b>: Q ∧ ¬C<br/><i>70%</i>"))
-        W2(("<b>w₂</b>: Q ∧ C<br/><i>30%</i>"))
+        W1(("<b>w₁</b>: Q ∧ ¬C<br/>"))
+        W2(("<b>w₂</b>: Q ∧ C<br/>"))
 
         %% Sub-rede euclidiana/transitiva (reflexiva apenas internamente)
         W1 <--> W2
