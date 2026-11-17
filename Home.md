@@ -1,1 +1,1 @@
-* [BDI é B de crença!](\BDI-é-B-de-Crença!)
+* [BDI é B de crença!](BDI-é-B-de-Crença!)
