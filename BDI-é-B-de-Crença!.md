@@ -148,6 +148,18 @@ flowchart LR
  P --> X["Mas isso significa\nque NÃO chove?"]
 ```
 
-**Pergunta:** a ausência de `C` justifica concluir que não está chovendo?
+**Pergunta:** A ausência de `C` justifica concluir que não está chovendo?
 
 ---
+
+# 6. Dois mundos possíveis
+
+Saber apenas que é quarta-feira não informa se chove ou não.
+
+```mermaid
+flowchart TD
+ S["Estado atual\nB = {Q}"] --> W1["Mundo w₁\nQ ∧ ¬C\nquarta-feira, sem chuva"]
+ S --> W2["Mundo w₂\nQ ∧ C\nquarta-feira, com chuva"]
+```
+
+Na interpretação modal, na modalidade de crença, aquilo em que o agente acredita deve ser verdadeiro em **todos os mundos acessíveis**. Aqui, apenas $Q$ é verdadeiro nos dois.
