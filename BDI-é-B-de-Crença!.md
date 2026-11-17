@@ -229,4 +229,5 @@ hoje_e_quarta_feira.
 ```
 
 * Depois da execução do plano, a base de crenças irá conter tanto *hoje_e_quarta_feira* quanto *~hoje_e_quarta_feira*, podendo tornar o comportamento do agente ambíguo.
+* ***Jason não implementa implicação lógica!*** 
 
