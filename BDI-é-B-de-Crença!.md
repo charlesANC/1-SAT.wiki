@@ -243,7 +243,7 @@ hoje_e_quarta_feira.
 * Jason, como outras linguagens, ***contorna*** o problema!
 ---
 
-# 12. Gerenciamento manual de crenças
+# 13. Gerenciamento manual de crenças
 
 ```text
 // Crenças iniciais
@@ -278,19 +278,27 @@ hoje_e_quarta_feira.
 
 * Existem outros: Consolidação, Fusão, Revisão iterada, Revisão não priorizada, etc.
 
-* Postulados AGM definem os requisitos que alguns operadores de mudança de crenças devem ter, seguindo alguns critérios.
+* Postulados AGM (Alchourrón, Gärdenfors, Makinson) definem os requisitos que alguns operadores de mudança de crenças devem ter, seguindo alguns critérios.
   * Primazia da nova informação.
   * Mudança mínima.
 
 ---
 
-# 13. Revisão de crenças em AgentSpeak/Jason
+# 15. Revisão de crenças em AgentSpeak/Jason
 
 * Alechina, Natasha, et al. "Belief revision for AgentSpeak agents." Proceedings of the fifth international joint conference on Autonomous agents and multiagent systems. 2006.
 
-* Alechina, Natasha, et al. "Automating belief revision for agentspeak." International Workshop on Declarative Agent Languages and Technologies. Berlin, Heidelberg: Springer Berlin Heidelberg, 2006.
+* Alechina, Natasha, et al. "Automating belief revision for AgentSpeak." International Workshop on Declarative Agent Languages and Technologies. Berlin, Heidelberg: Springer Berlin Heidelberg, 2006.
 
-* Jensen, Andreas Schmidt, and Jørgen Villadsen. "Plan-belief revision in jason." International Conference on Agents and Artificial Intelligence. Vol. 2. SciTePress, 2015.
+* Jensen, Andreas Schmidt, and Jørgen Villadsen. "Plan-belief revision in Jason." International Conference on Agents and Artificial Intelligence. Vol. 2. SciTePress, 2015.
 
-* El Zein, Dima, and Célia da Costa Pereira. "Graded belief revision for jason: A rule-based approach." 2020 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT). IEEE, 2020.
+* El Zein, Dima, and Célia da Costa Pereira. "Graded belief revision for Jason: A rule-based approach." 2020 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT). IEEE, 2020.
 
+---
+
+# 16. Conclusão
+
+* Diferença entre crença e conhecimento.
+* Bases de crença em AgentSpeak\Jason.
+* Bases de crença inconsistentes.
+* Entendemos porque alguns pesquisadores se interessam pela teoria da revisão de crença.
