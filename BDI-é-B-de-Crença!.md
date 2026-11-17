@@ -30,3 +30,56 @@ Charles A. N. Costa · PPGI/CIC · UnB
 * Saber diferenciar crença de conhecimento;
 * Saber o que é uma base de crenças;
 * Saber o que é um operador de revisão de crenças.
+
+---
+
+# 3. O paradigma dos Agentes BDI
+
+* BDI vem de *B*elief, *D*esire e *I*ntention.
+* Baseado na proposta de Bratman de raciocínio prático.
+* **Crenças** descrevem o que o agente considera possível ($\neq$ verdadeiro!); 
+* **desejos** são estados que ele gostaria de alcançar; 
+* **intenções** são objetivos aos quais ele se comprometeu após deliberar.
+* Paradigma: Programação Orientada a Agentes (AOP).
+* Execução baseada em um ciclo de deliberação que coordena a interação entre o agente e seu ambiente.
+
+---
+
+# 4. O ciclo de deliberação de um agente BDI
+
+Um agente BDI segue um ciclo de percepção, revisão de crenças, deliberação e ação:
+
+```mermaid
+flowchart LR
+    ENV["Ambiente"]
+
+    subgraph AG["Agente BDI"]
+        P["Percepções"]
+        BRF["Função de revisão
+de crenças"]
+        B["Crenças
+(Beliefs)"]
+        O["Geração de opções"]
+        D["Desejos
+(Desires)"]
+        F["Filtragem / deliberação"]
+        I["Intenções
+(Intentions)"]
+        PS["Seleção de plano"]
+        EX["Execução de ação"]
+    end
+
+    ENV -->|estímulos / mudanças| P
+    P --> BRF --> B
+    B --> O --> D
+    B --> F
+    B --> BRF
+    D --> F --> I
+    I --> PS --> EX
+    EX -->|ações| ENV
+    B -. contexto .-> PS
+```
+*Diagrama adaptado da figura “A Schematic Model of a BDI agent”, em Hexmoor, Venkata e Hayes, “Modelling social norms in multiagent systems”,* Journal of Experimental & Theoretical Artificial Intelligence *18(1), 2006. DOI: 10.1080/09528130500466783.*
+
+
+# 4. 
