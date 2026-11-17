@@ -192,9 +192,24 @@ Já a descrição parcial $\{Q\}$ corresponde à fórmula $Q$ e **não identific
 * Um estado epistêmico é o conjunto de todos os mundos que o agente acredita serem possíveis, dada uma determinada situação.
 
 ```mermaid
-flowchart TD
- subgraph E["Estado epistêmico"]
-     W1["w₁: Q ∧ ¬C"] <--> W2["w₂: Q ∧ C"]
+flowchart LR
+    %% Mundo real fora do conjunto de crença (quebra a reflexividade global)
+    W0(("<b>w₀</b>: Q"))
+
+    subgraph Crenca ["Conjunto de Crença do Agente (KD45)"]
+        direction TB
+        W1(("<b>w₁</b>: Q ∧ ¬C<br/><i>70%</i>"))
+        W2(("<b>w₂</b>: Q ∧ C<br/><i>30%</i>"))
+
+        %% Sub-rede euclidiana/transitiva (reflexiva apenas internamente)
+        W1 <--> W2
+        W1 --> W1
+        W2 --> W2
+    end
+
+    %% Setas partindo do mundo real (sem retorno para W0)
+    W0 --> W1
+    W0 --> W2
 ```
 
 O agente passa a representar não apenas **quais mundos são possíveis**, mas também **uma preferência/ordenação entre eles**. Comunicar o estado epistêmico é comunicar ambos.
