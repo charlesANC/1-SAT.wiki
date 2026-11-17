@@ -194,7 +194,7 @@ Já a descrição parcial $\{Q\}$ corresponde à fórmula $Q$ e **não identific
 ```mermaid
 flowchart LR
     %% Mundo real fora do conjunto de crença (quebra a reflexividade global)
-    W0(("<b>w₀</b>: Q"))
+    W0(("<b>Mundo atual?</b>: Q"))
 
     subgraph Crença ["Estado epistêmico (KD45)"]
         direction TB
