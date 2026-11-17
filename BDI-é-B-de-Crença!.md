@@ -234,8 +234,15 @@ hoje_e_quarta_feira.
 ---
 # 12. E se o agente implementasse implicação lógica?
 
-* Princípio da explosão
+* Nesse caso, um contexto seria válido se fosse uma implicação da base de crenças.
 
+* Ex.: $B = {A, ~B}$, temos $ A \land ~B \implies A $.
+
+* Se inconsistente, toda a linguagem seria implicada pela base
+
+* Ex.: $B = {A, ~A}$, temos $ A \land ~A = \bot \implies $ qualquer coisa!
+
+* Princípio da explosão!
 
 ---
 
