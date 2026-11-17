@@ -288,13 +288,15 @@ hoje_e_quarta_feira.
 
 # 15. Revisão de crenças em AgentSpeak/Jason
 
-* Alechina, Natasha, et al. "Belief revision for AgentSpeak agents." Proceedings of the fifth international joint conference on Autonomous agents and multiagent systems. 2006.
+* Tem-se proposto a inclusão de um operador de revisão de crenças no Jason, mas até agora não foi incluído.
 
-* Alechina, Natasha, et al. "Automating belief revision for AgentSpeak." International Workshop on Declarative Agent Languages and Technologies. Berlin, Heidelberg: Springer Berlin Heidelberg, 2006.
+  * Alechina, Natasha, et al. "Belief revision for AgentSpeak agents." Proceedings of the fifth international joint conference on Autonomous agents and multiagent systems. 2006.
 
-* Jensen, Andreas Schmidt, and Jørgen Villadsen. "Plan-belief revision in Jason." International Conference on Agents and Artificial Intelligence. Vol. 2. SciTePress, 2015.
+  * Alechina, Natasha, et al. "Automating belief revision for AgentSpeak." International Workshop on Declarative Agent Languages and Technologies. Berlin, Heidelberg: Springer Berlin Heidelberg, 2006.
 
-* El Zein, Dima, and Célia da Costa Pereira. "Graded belief revision for Jason: A rule-based approach." 2020 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT). IEEE, 2020.
+  * Jensen, Andreas Schmidt, and Jørgen Villadsen. "Plan-belief revision in Jason." International Conference on Agents and Artificial Intelligence. Vol. 2. SciTePress, 2015.
+
+  * El Zein, Dima, and Célia da Costa Pereira. "Graded belief revision for Jason: A rule-based approach." 2020 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT). IEEE, 2020.
 
 ---
 
