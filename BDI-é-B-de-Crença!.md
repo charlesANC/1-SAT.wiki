@@ -215,7 +215,7 @@ flowchart LR
 
 # 11. Bases de crenças podem ser inconsistentes?
 
-'''Text
+```text
 // Crenças iniciais
 hoje_e_quarta_feira.
 
@@ -226,7 +226,7 @@ hoje_e_quarta_feira.
 +!caminhar : ~chuva <-
     .print("Vou caminhar!");
     +~hoje_e_quarta_feira.
-'''
+```
 
 * Depois da execução do plano, a base de crenças irá conter tanto *hoje_e_quarta_feira* quanto *~hoje_e_quarta_feira*, podendo tornar o comportamento do agente ambíguo.
 
