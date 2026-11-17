@@ -81,5 +81,19 @@ de crenças"]
 ```
 *Diagrama adaptado da figura “A Schematic Model of a BDI agent”, em Hexmoor, Venkata e Hayes, “Modelling social norms in multiagent systems”,* Journal of Experimental & Theoretical Artificial Intelligence *18(1), 2006. DOI: 10.1080/09528130500466783.*
 
+---
 
-# 4. 
+# 5. Por que precisamos de uma plataforma para agentes BDI?
+
+O modelo BDI descreve **como um agente delibera** usando crenças, desejos e intenções, mas não determina, por si só, como construir e executar esses agentes em software.
+
+Uma plataforma de programação BDI é importante porque transforma esses conceitos em mecanismos executáveis:
+
+- **Base de crenças** para consultar e atualizar informações;
+- **Metas e eventos** para orientar o ciclo de raciocínio;
+- **Planos** para associar condições à execução de ações;
+- **Interpretador** para selecionar e executar os planos.
+
+**É nesse contexto que surge o Jason:** uma plataforma de implementação de agentes em AgentSpeak, amplamente utilizada em pesquisa e ensino de sistemas multiagentes.
+
+---
