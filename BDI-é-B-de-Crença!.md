@@ -231,7 +231,7 @@ hoje_e_quarta_feira.
 * Depois da execução do plano, a base de crenças irá conter tanto *hoje_e_quarta_feira* quanto *~hoje_e_quarta_feira*, podendo tornar o comportamento do agente ambíguo.
 * ***Jason não implementa implicação lógica!*** 
 
-# 11. Gerenciamento manual de crenças
+# 12. Gerenciamento manual de crenças
 
 ```text
 // Crenças iniciais
@@ -248,4 +248,4 @@ hoje_e_quarta_feira.
 ```
 
 * O programador Jason deve gerenciar suas crenças com cuidado, e pensar bem ao projetar os contextos dos planos!
-* Tem um jeito melhor?
+* ***Tem um jeito melhor?***
