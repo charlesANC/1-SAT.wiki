@@ -152,7 +152,7 @@ flowchart LR
 
 ---
 
-# 6. Dois mundos possíveis
+# 8. Dois mundos possíveis
 
 Saber apenas que é quarta-feira não informa se chove ou não.
 
@@ -163,3 +163,24 @@ flowchart TD
 ```
 
 Na interpretação modal, na modalidade de crença, aquilo em que o agente acredita deve ser verdadeiro em **todos os mundos acessíveis**. Aqui, apenas $Q$ é verdadeiro nos dois.
+
+# 9. De conjuntos de literais a conjunções
+
+Sobre o alfabeto $At=\{Q,C\}$, cada **mundo possível completo** determina o valor de verdade de todos os átomos e pode ser descrito por um conjunto consistente de literais.
+
+| Mundo | Conjunto de literais | Conjunção equivalente |
+|---|---|---|
+| $w_2$ | $\{Q,C\}$ | $Q \land C$ |
+| $w_1$ | $\{Q,\neg C\}$ | $Q \land \neg C$ |
+| $w_2$ | $\{\neg Q, C\}$ | $\neg Q\land C$ |
+| $w_2$ | $\{\neg Q, \neg C\}$ | $\neg Q \land \neg C$ |
+
+A interpretação é a mesma: os literais do conjunto devem ser verdadeiros **simultaneamente**, por isso os conectamos por $\land$.
+
+$$
+w_1 \models Q \land \neg C
+$$
+
+Já a descrição parcial $\{Q\}$ corresponde à fórmula $Q$ e **não identifica um único mundo completo**: seus modelos incluem tanto $w_1$ quanto $w_2$.
+
+**Assim, uma conjunção de literais pode representar um mundo completo ou um conjunto de mundos compatíveis**, dependendo de quais átomos nela aparecem.
