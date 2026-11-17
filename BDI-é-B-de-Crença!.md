@@ -231,6 +231,14 @@ hoje_e_quarta_feira.
 * Depois da execução do plano, a base de crenças irá conter tanto *hoje_e_quarta_feira* quanto *~hoje_e_quarta_feira*, podendo tornar o comportamento do agente ambíguo.
 * ***Jason não implementa implicação lógica!*** 
 
+---
+# 12. E se o agente implementasse implicação lógica?
+
+* Princípio da explosão
+
+
+---
+
 # 12. Gerenciamento manual de crenças
 
 ```text
@@ -249,3 +257,24 @@ hoje_e_quarta_feira.
 
 * O programador Jason deve gerenciar suas crenças com cuidado, e pensar bem ao projetar os contextos dos planos!
 * ***Tem um jeito melhor?***
+
+---
+
+# 14. Revisão de crenças
+
+* 
+* 
+* 
+
+---
+
+# 13. Revisão de crenças em AgentSpeak/Jason
+
+* Alechina, Natasha, et al. "Belief revision for AgentSpeak agents." Proceedings of the fifth international joint conference on Autonomous agents and multiagent systems. 2006.
+
+* Alechina, Natasha, et al. "Automating belief revision for agentspeak." International Workshop on Declarative Agent Languages and Technologies. Berlin, Heidelberg: Springer Berlin Heidelberg, 2006.
+
+* Jensen, Andreas Schmidt, and Jørgen Villadsen. "Plan-belief revision in jason." International Conference on Agents and Artificial Intelligence. Vol. 2. SciTePress, 2015.
+
+* El Zein, Dima, and Célia da Costa Pereira. "Graded belief revision for jason: A rule-based approach." 2020 IEEE/WIC/ACM International Joint Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT). IEEE, 2020.
+
