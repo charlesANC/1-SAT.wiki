@@ -9,7 +9,9 @@ math: mathjax
 
 **Das bases de crença para os operadores de revisão**
 
-Charles A. N. Costa · PPGI/CIC · UnB
+Charles A. N. Costa · Doutorado · PPGI/CIC · UnB
+
+Orientadora: Prof. Dr. Célia Ghedini Ralha
 
 **Base formal:** Agentes BDI, Lógica Proposicional, Lógica Modal
 
