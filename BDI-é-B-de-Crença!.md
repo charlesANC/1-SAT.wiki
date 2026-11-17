@@ -97,3 +97,34 @@ Uma plataforma de programação BDI é importante porque transforma esses concei
 **É nesse contexto que surge o Jason:** uma plataforma de implementação de agentes em AgentSpeak, amplamente utilizada em pesquisa e ensino de sistemas multiagentes.
 
 ---
+
+# 6. Programando agentes: AgentSpeak e Jason
+
+O agente interage com o ambiente por meio da execução de planos. Um plano tem **evento de disparo**, **contexto** (condição sobre as crenças) e **corpo** (ações).
+
+```text
+// Crenças iniciais
+hoje_e_quarta_feira.
+
+// Objetivos iniciais
+!caminhar.
+
+// Planos
++!caminhar : ~chuva <-
+    .print("Vou caminhar!").
+```
+ou 
+
+```text
++!caminhar : not chuva <-
+    .print("Vou caminhar!").
+```
+
+```mermaid
+flowchart LR
+  E["Evento\n+!caminhar"] --> C{"Contexto\nnot chuva?"}
+  C -->|Sim| P["Corpo do plano\nexecutar ações"]
+  C -->|Não| N["Plano não aplicável"]
+```
+
+*Exemplo didático em sintaxe Jason: `not chuva` testa a ausência dessa crença na base.*
