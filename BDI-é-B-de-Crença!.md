@@ -128,3 +128,26 @@ flowchart LR
 ```
 
 *Exemplo didático em sintaxe Jason: `not chuva` testa a ausência dessa crença na base.*
+
+---
+
+# 7. Bases de crença e a incerteza por ausência da informação
+
+Uma base de crenças armazena literais: fórmulas atômicas formadas por um símbolo ou sua negação ($A \mid \neg A$).
+
+**Situação inicial:** `Q` = “é quarta-feira”; `C` = “está chovendo”.
+
+- Base inicial: $B=\{Q\}$.
+- Objetivo: sair para caminhar.
+- Plano $P_1$: caminhar quando `not C` for satisfeito.
+
+```mermaid
+flowchart LR
+ B["Base de crenças\n{Q}"] --> T{"C está presente?"}
+ T -->|Não| P["P₁ aplicável em Jason"]
+ P --> X["Mas isso significa\nque NÃO chove?"]
+```
+
+**Pergunta:** a ausência de `C` justifica concluir que não está chovendo?
+
+---
